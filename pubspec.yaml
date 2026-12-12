@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Each user can only read and write their own saved list and chosen state.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['saved', 'state'])
+        && (!('saved' in request.resource.data)
+            || (request.resource.data.saved is list
+                && request.resource.data.saved.size() <= 100))
+        && (!('state' in request.resource.data)
+            || (request.resource.data.state is string
+                && request.resource.data.state.size() <= 40));
+      allow delete: if false;
+    }
+
+    // Schemes are public to read. Only admins can change them.
+    match /schemes/{doc} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // A user can check only their own admin entry. Admins are added in the console.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

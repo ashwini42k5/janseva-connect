@@ -1,0 +1,36 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "janseva-connect",
+          "appId": "1:776725725369:android:0663b41a97276c560a1b68",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "janseva-connect",
+          "configurations": {
+            "android": "1:776725725369:android:0663b41a97276c560a1b68",
+            "web": "1:776725725369:web:91a31d5ed802e9ab0a1b68"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

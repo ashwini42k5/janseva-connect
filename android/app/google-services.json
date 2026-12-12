@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "776725725369",
+    "project_id": "janseva-connect",
+    "storage_bucket": "janseva-connect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:776725725369:android:0663b41a97276c560a1b68",
+        "android_client_info": {
+          "package_name": "com.example.janseva_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrdA666V7YWYokxSao9dasjY0sYeHKxBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
