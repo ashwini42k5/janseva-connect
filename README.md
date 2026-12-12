@@ -111,10 +111,8 @@ For Android, the app needs the `INTERNET` and `RECORD_AUDIO` permissions in `And
 - Offline mode and Play Store release
 - Document checklist and an analytics dashboard
 
-## Team
-
-- Ashwini N
-- Fida Taskeen Salma
-- Lekhana H
+# contact
+- Ashwini.N
+- Email - ashwinin42k5@gmail.com 
 
 Final-year Information Science and Engineering, SSIT Tumakuru.
